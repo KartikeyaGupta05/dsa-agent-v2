@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Agent</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">⚡</div>
+        <div>
+          <h1 class="app-title">DSA Agent</h1>
+          <p class="app-subtitle">LeetCode → GitHub, automated.</p>
+        </div>
+      </div>
+      <button id="btn-toggle-settings" class="btn btn-ghost" title="Open Settings">
+        ⚙ Settings
+      </button>
+    </header>
+
+    <!-- ── Settings Panel (collapsible) ───────────────────────── -->
+    <section id="settings-panel" class="settings-panel" style="display:none;">
+      <h2 class="section-title">⚙ Settings</h2>
+      <p class="settings-hint">
+        Stored locally using electron-store. Falls back to <code>.env</code> if empty.
+      </p>
+
+      <div class="form-grid">
+        <label class="form-label" for="s-gemini-key">Gemini API Key</label>
+        <input id="s-gemini-key" type="password" class="form-input" placeholder="AIzaSy..." autocomplete="off" />
+
+        <label class="form-label" for="s-repo-path">Placement Repo Path</label>
+        <input id="s-repo-path" type="text" class="form-input" placeholder="D:/placement_journey" />
+
+        <label class="form-label" for="s-lc-session">LeetCode Session Cookie</label>
+        <input id="s-lc-session" type="password" class="form-input" placeholder="LEETCODE_SESSION value" autocomplete="off" />
+
+        <label class="form-label" for="s-lc-csrf">LeetCode CSRF Token</label>
+        <input id="s-lc-csrf" type="password" class="form-input" placeholder="csrftoken value (optional)" autocomplete="off" />
+      </div>
+
+      <div class="settings-actions">
+        <button id="btn-save-settings" class="btn btn-primary">Save Settings</button>
+        <span id="settings-status" class="settings-status"></span>
+      </div>
+    </section>
+
+    <!-- ── Main Card ───────────────────────────────────────────── -->
+    <main class="main-card">
+      <h2 class="section-title">Run Agent</h2>
+
+      <div class="field-group">
+        <label class="form-label" for="lc-url">
+          LeetCode Problem URL <span class="required">*</span>
+        </label>
+        <input
+          id="lc-url"
+          type="url"
+          class="form-input"
+          placeholder="https://leetcode.com/problems/two-sum/"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group">
+        <label class="form-label" for="java-path">
+          Local Java File
+          <span class="optional-tag">optional — Mode B fallback</span>
+        </label>
+        <div class="file-row">
+          <input
+            id="java-path"
+            type="text"
+            class="form-input"
+            placeholder="Leave empty to auto-fetch from LeetCode"
+            readonly
+          />
+          <button id="btn-browse" class="btn btn-ghost btn-browse">Browse…</button>
+          <button id="btn-clear-java" class="btn btn-ghost btn-clear" title="Clear file selection">✕</button>
+        </div>
+        <p class="field-hint">
+          If auto-fetch fails, the app will show a fallback prompt — or you can pre-select a file here.
+        </p>
+      </div>
+
+      <button id="btn-generate" class="btn btn-primary btn-generate">
+        <span id="btn-generate-text">Generate &amp; Push ⚡</span>
+        <span id="btn-spinner" class="spinner" style="display:none;"></span>
+      </button>
+    </main>
+
+    <!-- ── Status / Log Panel ──────────────────────────────────── -->
+    <section class="log-panel">
+      <div class="log-header">
+        <span class="log-title">📋 Activity Log</span>
+        <button id="btn-clear-log" class="btn btn-ghost btn-sm">Clear</button>
+      </div>
+      <div id="log-output" class="log-output">
+        <p class="log-placeholder">Logs will appear here when you run the agent.</p>
+      </div>
+    </section>
+
+  </div><!-- /.app-shell -->
+
+  <script src="app.js"></script>
+</body>
+</html>

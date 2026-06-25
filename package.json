@@ -1,0 +1,61 @@
+{
+"name": "dsa-agent-v2",
+"version": "2.0.0",
+"description": "Desktop app to automate publishing LeetCode solutions to GitHub",
+"main": "electron/main.js",
+"scripts": {
+"start": "electron .",
+"build": "electron-builder --win nsis",
+"dev": "electron ."
+},
+"keywords": [
+"leetcode",
+"dsa",
+"electron",
+"github"
+],
+"author": "Kartikeya",
+"license": "MIT",
+"dependencies": {
+"@google/generative-ai": "^0.21.0",
+"axios": "^1.7.9",
+"dotenv": "^16.4.7",
+"electron-store": "^8.2.0"
+},
+"devDependencies": {
+"electron": "^33.2.1",
+"electron-builder": "^25.1.8"
+},
+"build": {
+"appId": "com.kartikeya.dsaagentv2",
+"productName": "DSA Agent V2",
+"artifactName": "DSA-Agent-V2-Setup-${version}.${ext}",
+"directories": {
+"output": "dist"
+},
+"files": [
+"electron/**/*",
+"renderer/**/*",
+"src/**/*",
+"assets/**/*",
+"package.json"
+],
+"win": {
+"target": [
+{
+"target": "nsis",
+"arch": ["x64"]
+}
+],
+"icon": "assets/icon.ico",
+"signAndEditExecutable": false
+},
+"nsis": {
+"oneClick": false,
+"allowToChangeInstallationDirectory": true,
+"createDesktopShortcut": true,
+"createStartMenuShortcut": true,
+"shortcutName": "DSA Agent V2"
+}
+}
+}
